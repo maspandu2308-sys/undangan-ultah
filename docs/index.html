@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday - Anisa 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;600;700;800&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple: #9b59d0;
+            --purple-light: #c77dff;
+            --pink: #ff6eb4;
+            --gold: #ffd700;
+            --cyan: #00e5ff;
+            --dark: #08051a;
+            --dark2: #100a2e;
+            --white: #fff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Nunito', sans-serif; background: var(--dark); color: #e0d0ff; overflow-x: hidden; }
+
+        /* ===== LOADING ===== */
+        #loading {
+            position: fixed; inset: 0; z-index: 9999;
+            background: var(--dark);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loading.hide { opacity: 0; visibility: hidden; }
+        .loading-cake { font-size: 3.5rem; animation: bounce 0.6s ease-in-out infinite alternate; margin-bottom: 1rem; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+        .loading-bar {
+            width: 200px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;
+        }
+        .loading-fill {
+            height: 100%; border-radius: 4px;
+            background: linear-gradient(90deg, var(--purple), var(--pink), var(--gold));
+            animation: fill-bar 1.5s ease forwards;
+        }
+        @keyframes fill-bar { from { width: 0; } to { width: 100%; } }
+        .loading-text { color: var(--purple-light); font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 1rem; text-transform: uppercase; }
+
+        /* ===== COVER ===== */
+        #cover {
+            position: fixed; inset: 0; z-index: 100;
+            background: linear-gradient(135deg, #08051a 0%, #150a30 50%, #08051a 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 1.2s cubic-bezier(0.77,0,0.175,1), opacity 1.2s ease;
+            overflow: hidden;
+        }
+        #cover.open { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+
+        /* Stars bg */
+        .stars-bg { position: absolute; inset: 0; }
+        .star-dot {
+            position: absolute; border-radius: 50%;
+            background: var(--white); animation: twinkle 3s infinite;
+        }
+        @keyframes twinkle { 0%,100%{opacity:0.1;} 50%{opacity:1;} }
+
+        /* Glow circles */
+        .glow-circle {
+            position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.15;
+        }
+
+        .cover-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+        .cover-badge {
+            display: inline-block; padding: 0.4rem 1.5rem;
+            border: 1px solid rgba(155,89,208,0.5);
+            border-radius: 50px; color: var(--purple-light);
+            font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+            margin-bottom: 1.5rem; background: rgba(155,89,208,0.1);
+        }
+        .cover-cake { font-size: clamp(3rem,10vw,5rem); display: block; margin-bottom: 1rem; animation: float-cake 3s ease-in-out infinite; }
+        @keyframes float-cake { 0%,100%{transform:translateY(0) rotate(-3deg);} 50%{transform:translateY(-15px) rotate(3deg);} }
+        .cover-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.2rem,4vw,1.8rem);
+            color: var(--purple-light); letter-spacing: 3px;
+            text-transform: uppercase; margin-bottom: 0.5rem;
+        }
+        .cover-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3.5rem,12vw,6.5rem);
+            background: linear-gradient(135deg, var(--gold), var(--pink), var(--purple-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; line-height: 1.1;
+            filter: drop-shadow(0 0 20px rgba(155,89,208,0.5));
+        }
+        .cover-age {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(3rem,10vw,5rem);
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(255,215,0,0.5), 0 0 60px rgba(255,215,0,0.2);
+            display: block; margin: 0.5rem 0;
+        }
+        .cover-date {
+            color: rgba(199,125,255,0.7); font-size: 0.85rem;
+            letter-spacing: 3px; margin: 1.2rem 0 2rem; text-transform: uppercase;
+        }
+        .cover-line {
+            width: 100px; height: 2px; margin: 0.8rem auto;
+            background: linear-gradient(90deg, transparent, var(--purple-light), transparent);
+        }
+
+        .btn-open {
+            padding: 0.9rem 2.5rem; border: none; border-radius: 50px; cursor: pointer;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: var(--white); font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            box-shadow: 0 8px 30px rgba(155,89,208,0.5);
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+            animation: btn-glow 2s ease-in-out infinite;
+        }
+        @keyframes btn-glow {
+            0%,100% { box-shadow: 0 8px 30px rgba(155,89,208,0.4); }
+            50% { box-shadow: 0 8px 40px rgba(255,110,180,0.7), 0 0 60px rgba(155,89,208,0.3); }
+        }
+        .btn-open:hover { transform: translateY(-3px) scale(1.05); }
+
+        /* ===== CONFETTI ===== */
+        .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+        .conf {
+            position: absolute; top: -20px; width: 8px; height: 8px;
+            border-radius: 2px; animation: conf-fall linear infinite;
+        }
+        @keyframes conf-fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== MUSIC BUTTON ===== */
+        #music-btn {
+            position: fixed; bottom: 25px; right: 25px; z-index: 999;
+            display: flex; align-items: center; gap: 0.6rem;
+            padding: 0.45rem 1rem 0.45rem 0.45rem;
+            border-radius: 50px;
+            background: rgba(8,5,26,0.88);
+            border: 1px solid rgba(155,89,208,0.6);
+            cursor: pointer; backdrop-filter: blur(12px);
+            box-shadow: 0 4px 24px rgba(155,89,208,0.3);
+            animation: pulse-music 2.5s ease-in-out infinite;
+            transition: border-color 0.3s;
+        }
+        #music-btn:hover { border-color: var(--purple-light); }
+        #music-btn.paused { animation: none; border-color: rgba(155,89,208,0.3); }
+        @keyframes pulse-music {
+            0%,100% { box-shadow: 0 4px 24px rgba(155,89,208,0.3), 0 0 0 0 rgba(155,89,208,0.3); }
+            50% { box-shadow: 0 4px 24px rgba(155,89,208,0.3), 0 0 0 8px rgba(155,89,208,0); }
+        }
+        .vinyl {
+            width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+            background: repeating-radial-gradient(circle, #150a30 0px, #150a30 3px, #1e0f40 3px, #1e0f40 5px);
+            border: 2px solid var(--purple-light);
+            display: flex; align-items: center; justify-content: center;
+            animation: spin-vinyl 3s linear infinite;
+        }
+        #music-btn.paused .vinyl { animation-play-state: paused; }
+        @keyframes spin-vinyl { to { transform: rotate(360deg); } }
+        .vinyl-center {
+            width: 11px; height: 11px; border-radius: 50%;
+            background: radial-gradient(circle, #e0c0ff 30%, var(--purple) 100%);
+        }
+        .music-waves { display: flex; align-items: center; gap: 2px; height: 16px; }
+        .music-waves span {
+            display: block; width: 3px; border-radius: 3px;
+            background: var(--purple-light); animation: wave 0.8s ease-in-out infinite;
+        }
+        .music-waves span:nth-child(1){height:6px;animation-delay:0s;}
+        .music-waves span:nth-child(2){height:14px;animation-delay:0.15s;}
+        .music-waves span:nth-child(3){height:10px;animation-delay:0.3s;}
+        .music-waves span:nth-child(4){height:14px;animation-delay:0.45s;}
+        .music-waves span:nth-child(5){height:6px;animation-delay:0.6s;}
+        @keyframes wave { 0%,100%{transform:scaleY(0.4);opacity:0.5;} 50%{transform:scaleY(1);opacity:1;} }
+        #music-btn.paused .music-waves span { animation:none; transform:scaleY(0.4); opacity:0.3; }
+        .music-label { font-family:'Nunito',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:2px; color:var(--purple-light); white-space:nowrap; text-transform:uppercase; }
+        #music-btn.paused .music-label { opacity:0.4; }
+        #youtube-player { position:fixed; bottom:-200px; left:-200px; width:1px; height:1px; opacity:0; pointer-events:none; }
+
+        /* ===== MAIN ===== */
+        #main { display: none; }
+        #main.show { display: block; }
+
+        /* ===== REVEAL ===== */
+        .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.8s ease,transform 0.8s ease; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal-left { opacity:0; transform:translateX(-40px); transition:opacity 0.8s ease,transform 0.8s ease; }
+        .reveal-left.visible { opacity:1; transform:translateX(0); }
+        .reveal-right { opacity:0; transform:translateX(40px); transition:opacity 0.8s ease,transform 0.8s ease; }
+        .reveal-right.visible { opacity:1; transform:translateX(0); }
+
+        /* ===== SECTION BASE ===== */
+        section { padding: 5rem 1.5rem; }
+        .section-label { font-size:0.7rem; letter-spacing:5px; text-transform:uppercase; color:var(--purple-light); margin-bottom:0.8rem; }
+        .section-title { font-family:'Pacifico',cursive; font-size:clamp(1.8rem,5vw,2.8rem); margin-bottom:0.5rem; }
+        .divider {
+            display:flex; align-items:center; gap:1rem; margin:1.5rem auto; max-width:250px;
+        }
+        .divider::before,.divider::after { content:''; flex:1; height:1px; }
+        .divider::before { background:linear-gradient(90deg,transparent,var(--purple-light)); }
+        .divider::after { background:linear-gradient(90deg,var(--purple-light),transparent); }
+        .divider-icon { font-size:1rem; }
+
+        /* ===== HERO ===== */
+        #hero {
+            background: linear-gradient(160deg, #08051a 0%, #150a30 50%, #08051a 100%);
+            text-align: center; position: relative; overflow: hidden; padding: 7rem 1.5rem;
+        }
+        #hero::before {
+            content:''; position:absolute; inset:0;
+            background: radial-gradient(ellipse at 30% 30%, rgba(155,89,208,0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 70%, rgba(255,110,180,0.1) 0%, transparent 60%);
+        }
+        .hero-greeting { font-family:'Pacifico',cursive; font-size:clamp(1rem,3vw,1.4rem); color:var(--purple-light); letter-spacing:2px; margin-bottom:1rem; position:relative; }
+        .hero-name {
+            font-family:'Dancing Script',cursive; font-size:clamp(4rem,14vw,8rem);
+            background:linear-gradient(135deg,var(--gold),var(--pink),var(--purple-light),var(--cyan));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            line-height:1.1; position:relative;
+            filter:drop-shadow(0 0 30px rgba(155,89,208,0.4));
+            animation: name-pulse 3s ease-in-out infinite;
+        }
+        @keyframes name-pulse {
+            0%,100% { filter:drop-shadow(0 0 20px rgba(155,89,208,0.3)); }
+            50% { filter:drop-shadow(0 0 40px rgba(255,110,180,0.6)); }
+        }
+        .hero-age-wrap { margin: 1rem 0; position:relative; }
+        .hero-age {
+            font-family:'Pacifico',cursive; font-size:clamp(4rem,15vw,7rem);
+            color:var(--gold); text-shadow:0 0 30px rgba(255,215,0,0.6);
+            display:inline-block; animation:float-cake 3s ease-in-out infinite;
+        }
+        .hero-age-label { color:rgba(199,125,255,0.7); font-size:1rem; letter-spacing:3px; text-transform:uppercase; }
+        .hero-date-badge {
+            display:inline-flex; align-items:center; gap:0.5rem;
+            background:rgba(155,89,208,0.15); border:1px solid rgba(155,89,208,0.3);
+            border-radius:50px; padding:0.5rem 1.5rem; margin-top:1.5rem;
+            color:var(--purple-light); font-size:0.85rem; letter-spacing:2px;
+        }
+        .balloons { position:absolute; font-size:2rem; animation:float-balloon linear infinite; }
+        @keyframes float-balloon { 0%{transform:translateY(110vh) rotate(-10deg);opacity:0;} 10%{opacity:1;} 90%{opacity:0.8;} 100%{transform:translateY(-20vh) rotate(10deg);opacity:0;} }
+
+        /* ===== EVENT ===== */
+        #event {
+            background: linear-gradient(135deg, #100a2e 0%, #1a0d3d 50%, #100a2e 100%);
+            text-align: center;
+        }
+        #event .section-title { color:var(--purple-light); }
+        .event-card {
+            max-width: 520px; margin: 2.5rem auto 0;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(155,89,208,0.3);
+            border-radius: 20px; padding: 2.5rem 2rem;
+            position: relative; overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .event-card::before {
+            content:''; position:absolute; inset:0; border-radius:20px;
+            background: linear-gradient(135deg, rgba(155,89,208,0.08), rgba(255,110,180,0.05));
+        }
+        .event-card > * { position:relative; z-index:1; }
+        .event-emoji { font-size:3.5rem; margin-bottom:1rem; display:block; animation:float-cake 3s ease-in-out infinite; }
+        .event-name { font-family:'Pacifico',cursive; font-size:1.8rem; color:var(--gold); margin-bottom:1.5rem; }
+        .event-row {
+            display:flex; align-items:flex-start; gap:1rem;
+            padding:1rem 0; border-top:1px solid rgba(155,89,208,0.15); text-align:left;
+        }
+        .event-row-icon { font-size:1.3rem; flex-shrink:0; margin-top:0.1rem; }
+        .event-row-label { font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--purple-light); margin-bottom:0.3rem; }
+        .event-row-value { font-size:0.95rem; color:rgba(224,208,255,0.9); line-height:1.6; }
+        .btn-maps {
+            display:inline-flex; align-items:center; gap:0.5rem;
+            margin-top:1.5rem; padding:0.7rem 1.8rem; border-radius:50px;
+            background:linear-gradient(135deg,var(--purple),var(--pink));
+            color:var(--white); font-size:0.8rem; font-weight:700;
+            letter-spacing:2px; text-transform:uppercase; text-decoration:none;
+            box-shadow:0 4px 20px rgba(155,89,208,0.4);
+            transition:all 0.3s ease;
+        }
+        .btn-maps:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(155,89,208,0.6); }
+
+        /* ===== COUNTDOWN ===== */
+        #countdown { background:linear-gradient(180deg,#08051a,#100a2e); text-align:center; }
+        #countdown .section-title { color:var(--pink); }
+        .countdown-grid { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; margin-top:3rem; }
+        .cd-box {
+            min-width:85px; padding:1.5rem 1rem; border-radius:16px;
+            background:rgba(155,89,208,0.1); border:1px solid rgba(155,89,208,0.3);
+            text-align:center; position:relative; overflow:hidden;
+            box-shadow:0 4px 20px rgba(0,0,0,0.3);
+        }
+        .cd-box::before {
+            content:''; position:absolute; inset:0; border-radius:16px;
+            background:linear-gradient(135deg,rgba(155,89,208,0.1),rgba(255,110,180,0.05));
+        }
+        .cd-num { font-family:'Pacifico',cursive; font-size:2.8rem; line-height:1; display:block; position:relative; }
+        .cd-box:nth-child(1) .cd-num { color:var(--gold); text-shadow:0 0 20px rgba(255,215,0,0.4); }
+        .cd-box:nth-child(2) .cd-num { color:var(--pink); text-shadow:0 0 20px rgba(255,110,180,0.4); }
+        .cd-box:nth-child(3) .cd-num { color:var(--purple-light); text-shadow:0 0 20px rgba(155,89,208,0.4); }
+        .cd-box:nth-child(4) .cd-num { color:var(--cyan); text-shadow:0 0 20px rgba(0,229,255,0.4); }
+        .cd-label { font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:rgba(199,125,255,0.6); margin-top:0.5rem; position:relative; }
+
+        /* ===== GALLERY ===== */
+        #gallery { background:linear-gradient(180deg,#100a2e,#08051a); text-align:center; }
+        #gallery .section-title { color:var(--gold); }
+        .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; max-width:900px; margin:3rem auto 0; }
+        @media(max-width:600px) { .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+        .gallery-item { aspect-ratio:1; overflow:hidden; cursor:pointer; position:relative; border-radius:12px; }
+        .gallery-item:nth-child(1) { grid-column:span 2; }
+        .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease,filter 0.6s ease; filter:brightness(0.8) saturate(1.2); }
+        .gallery-item:hover img { transform:scale(1.1); filter:brightness(1) saturate(1.5); }
+        .gallery-item::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 60%,rgba(0,0,0,0.5)); border-radius:12px; }
+
+        /* ===== UCAPAN FORM ===== */
+        #rsvp { background:linear-gradient(180deg,#08051a,#100a2e); text-align:center; }
+        #rsvp .section-title { color:var(--purple-light); }
+        .rsvp-form {
+            max-width:560px; margin:3rem auto 0; padding:2.5rem 2rem;
+            background:rgba(155,89,208,0.07); border:1px solid rgba(155,89,208,0.25);
+            border-radius:20px; backdrop-filter:blur(10px);
+            box-shadow:0 10px 40px rgba(0,0,0,0.3);
+        }
+        .form-group { margin-bottom:1.3rem; text-align:left; }
+        .form-label { display:block; font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--purple-light); margin-bottom:0.5rem; font-weight:700; }
+        .form-input, .form-select, .form-textarea {
+            width:100%; padding:0.8rem 1rem; border-radius:10px;
+            border:1px solid rgba(155,89,208,0.3); background:rgba(255,255,255,0.04);
+            color:var(--white); font-family:'Nunito',sans-serif; font-size:0.9rem;
+            outline:none; transition:border-color 0.3s,background 0.3s;
+        }
+        .form-input::placeholder, .form-textarea::placeholder { color:rgba(199,125,255,0.35); }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--purple-light); background:rgba(155,89,208,0.1); }
+        .form-select { appearance:none; cursor:pointer; }
+        .form-select option { background:#150a30; color:var(--white); }
+        .form-textarea { height:90px; resize:none; }
+        .btn-submit {
+            width:100%; padding:0.9rem; border:none; border-radius:50px; cursor:pointer;
+            background:linear-gradient(135deg,var(--purple),var(--pink));
+            color:var(--white); font-family:'Nunito',sans-serif;
+            font-size:0.95rem; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+            box-shadow:0 6px 25px rgba(155,89,208,0.5);
+            transition:all 0.3s ease;
+        }
+        .btn-submit:hover { transform:translateY(-2px); box-shadow:0 10px 35px rgba(155,89,208,0.7); }
+        .btn-submit:disabled { opacity:0.6; transform:none; }
+        .rsvp-success { display:none; text-align:center; padding:2rem; }
+        .rsvp-success-emoji { font-size:3rem; margin-bottom:1rem; animation:bounce 0.5s ease-in-out infinite alternate; }
+        .rsvp-success-text { font-family:'Pacifico',cursive; font-size:1.3rem; color:var(--gold); margin-bottom:0.5rem; }
+        .rsvp-success-sub { font-size:0.85rem; color:rgba(199,125,255,0.7); }
+
+        /* ===== UCAPAN LIST ===== */
+        #ucapan { background:linear-gradient(180deg,#100a2e,#08051a); text-align:center; }
+        #ucapan .section-title { color:var(--cyan); }
+        .ucapan-list { max-width:680px; margin:3rem auto 0; display:flex; flex-direction:column; gap:1rem; }
+        .ucapan-item {
+            background:rgba(155,89,208,0.08); border:1px solid rgba(155,89,208,0.2);
+            border-radius:16px; padding:1.5rem; text-align:left;
+            border-left:3px solid var(--purple-light);
+            animation:slideIn 0.5s ease;
+        }
+        @keyframes slideIn { from{opacity:0;transform:translateX(-20px);} to{opacity:1;transform:translateX(0);} }
+        .ucapan-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem; }
+        .ucapan-name { font-family:'Pacifico',cursive; font-size:1rem; color:var(--gold); }
+        .ucapan-status { font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; padding:0.2rem 0.7rem; border-radius:50px; }
+        .ucapan-status.hadir { background:rgba(100,200,100,0.15); color:#6dc96d; border:1px solid rgba(100,200,100,0.3); }
+        .ucapan-status.tidak { background:rgba(255,100,100,0.15); color:#ff8080; border:1px solid rgba(255,100,100,0.3); }
+        .ucapan-status.ragu { background:rgba(255,200,0,0.15); color:#ffc800; border:1px solid rgba(255,200,0,0.3); }
+        .ucapan-message { font-size:0.9rem; color:rgba(224,208,255,0.8); line-height:1.6; font-style:italic; }
+        .ucapan-time { font-size:0.7rem; color:rgba(155,89,208,0.5); margin-top:0.5rem; }
+
+        /* ===== CLOSING ===== */
+        #closing {
+            background:linear-gradient(160deg,#08051a,#150a30,#08051a);
+            text-align:center; padding:7rem 1.5rem; position:relative; overflow:hidden;
+        }
+        #closing::before {
+            content:''; position:absolute; inset:0;
+            background:radial-gradient(ellipse at center,rgba(155,89,208,0.15) 0%,transparent 70%);
+        }
+        .closing-cake { font-size:clamp(4rem,12vw,6rem); display:block; animation:float-cake 3s ease-in-out infinite; margin-bottom:1.5rem; position:relative; }
+        .closing-title { font-family:'Dancing Script',cursive; font-size:clamp(3rem,10vw,5.5rem); background:linear-gradient(135deg,var(--gold),var(--pink),var(--purple-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; position:relative; }
+        .closing-text { color:rgba(199,125,255,0.7); font-size:0.9rem; line-height:2; margin-top:1.5rem; max-width:500px; margin-left:auto; margin-right:auto; position:relative; }
+
+        /* ===== FOOTER ===== */
+        footer { background:#05030f; padding:1.5rem; text-align:center; color:rgba(155,89,208,0.3); font-size:0.75rem; letter-spacing:2px; }
+        footer a { color:rgba(155,89,208,0.5); text-decoration:none; }
+        footer a:hover { color:var(--purple-light); }
+
+        /* ===== LIGHTBOX ===== */
+        #lightbox { display:none; position:fixed; inset:0; z-index:9000; background:rgba(0,0,0,0.95); align-items:center; justify-content:center; }
+        #lightbox.active { display:flex; }
+        #lightbox img { max-width:90vw; max-height:90vh; object-fit:contain; border-radius:12px; }
+        #lightbox-close { position:absolute; top:20px; right:20px; width:40px; height:40px; background:var(--purple); border:none; color:var(--white); font-size:1.2rem; cursor:pointer; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:480px) {
+            .cd-box{min-width:68px;padding:1rem 0.6rem;}
+            .cd-num{font-size:2rem;}
+            .rsvp-form{padding:1.5rem 1.2rem;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loading-cake">🎂</div>
+    <p class="loading-text">Memuat Undangan</p>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+</div>
+
+<!-- COVER -->
+<div id="cover">
+    <div class="stars-bg" id="stars-bg"></div>
+    <div class="glow-circle" style="width:400px;height:400px;background:var(--purple);top:-100px;left:-100px;"></div>
+    <div class="glow-circle" style="width:300px;height:300px;background:var(--pink);bottom:-50px;right:-50px;"></div>
+
+    <div class="cover-content">
+        <div class="cover-badge">🎉 You're Invited</div>
+        <span class="cover-cake">🎂</span>
+        <p class="cover-title">Happy Birthday</p>
+        <div class="cover-name">Anisa</div>
+        <div class="cover-line"></div>
+        <span class="cover-age">21</span>
+        <p class="cover-date">📅 Sabtu, 14 Juni 2026</p>
+        <button class="btn-open" onclick="openInvitation()">
+            🎁 Buka Undangan
+        </button>
+    </div>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confetti-container"></div>
+
+<!-- MUSIC -->
+<button id="music-btn" class="paused" onclick="toggleMusic()" title="Toggle Musik">
+    <div class="vinyl"><div class="vinyl-center"></div></div>
+    <div class="music-waves"><span></span><span></span><span></span><span></span><span></span></div>
+    <span class="music-label" id="music-label">Musik</span>
+</button>
+<div id="youtube-player"></div>
+
+<!-- MAIN -->
+<div id="main">
+
+    <!-- HERO -->
+    <section id="hero">
+        <div style="position:relative;z-index:2">
+            <p class="hero-greeting reveal">🎊 Selamat Ulang Tahun ke-</p>
+            <div class="hero-age-wrap reveal">
+                <span class="hero-age">21</span>
+            </div>
+            <div class="hero-name reveal">Anisa Putri</div>
+            <div class="hero-date-badge reveal">
+                📅 Sabtu, 14 Juni 2026
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENT -->
+    <section id="event">
+        <p class="section-label reveal">Acara</p>
+        <h2 class="section-title reveal">Detail Perayaan</h2>
+        <div class="divider reveal"><span class="divider-icon">🎈</span></div>
+
+        <div class="event-card reveal">
+            <span class="event-emoji">🎉</span>
+            <div class="event-name">Birthday Party!</div>
+
+            <div class="event-row">
+                <span class="event-row-icon">📅</span>
+                <div>
+                    <div class="event-row-label">Tanggal</div>
+                    <div class="event-row-value">Sabtu, 14 Juni 2026</div>
+                </div>
+            </div>
+            <div class="event-row">
+                <span class="event-row-icon">🕐</span>
+                <div>
+                    <div class="event-row-label">Waktu</div>
+                    <div class="event-row-value">16.00 WIB – Selesai</div>
+                </div>
+            </div>
+            <div class="event-row">
+                <span class="event-row-icon">📍</span>
+                <div>
+                    <div class="event-row-label">Lokasi</div>
+                    <div class="event-row-value">Gedung Serbaguna Bantul<br>Jl. Kolonel Sugiyono No.1, Bantul, Yogyakarta</div>
+                </div>
+            </div>
+            <div class="event-row">
+                <span class="event-row-icon">👗</span>
+                <div>
+                    <div class="event-row-label">Dresscode</div>
+                    <div class="event-row-value">Purple & Gold ✨</div>
+                </div>
+            </div>
+
+            <a href="https://maps.app.goo.gl/wpXXx6WpjDWMNks49" target="_blank" class="btn-maps">
+                📍 Buka Google Maps
+            </a>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section id="countdown">
+        <p class="section-label reveal">Hitung Mundur</p>
+        <h2 class="section-title reveal">Menuju Hari H 🎂</h2>
+        <div class="divider reveal"><span class="divider-icon">⏰</span></div>
+        <div class="countdown-grid reveal">
+            <div class="cd-box"><span class="cd-num" id="cd-days">00</span><div class="cd-label">Hari</div></div>
+            <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><div class="cd-label">Jam</div></div>
+            <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><div class="cd-label">Menit</div></div>
+            <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><div class="cd-label">Detik</div></div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <p class="section-label reveal">Galeri</p>
+        <h2 class="section-title reveal">Momen Spesial 📸</h2>
+        <div class="divider reveal"><span class="divider-icon">🌟</span></div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/seed/bday1/800/600" alt="Foto 1" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/seed/bday2/400/400" alt="Foto 2" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/seed/bday3/400/400" alt="Foto 3" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/seed/bday4/400/400" alt="Foto 4" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/seed/bday5/400/400" alt="Foto 5" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- UCAPAN FORM -->
+    <section id="rsvp">
+        <p class="section-label reveal">Konfirmasi & Ucapan</p>
+        <h2 class="section-title reveal">Kirim Ucapan 💌</h2>
+        <div class="divider reveal"><span class="divider-icon">✨</span></div>
+        <p class="reveal" style="color:rgba(199,125,255,0.6);font-size:0.85rem;margin-bottom:0.5rem">Konfirmasi kehadiran & kirim ucapan untuknya!</p>
+
+        <div class="rsvp-form reveal">
+            <form id="rsvp-form" onsubmit="submitRSVP(event)">
+                <div class="form-group">
+                    <label class="form-label">Nama Kamu</label>
+                    <input type="text" class="form-input" id="rsvp-name" placeholder="Siapa nih? 😊" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Hadir?</label>
+                    <select class="form-select form-input" id="rsvp-attend" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="hadir">✅ Siap hadir!</option>
+                        <option value="tidak">❌ Tidak bisa hadir</option>
+                        <option value="ragu">🤔 Masih belum pasti</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ucapan & Do'a</label>
+                    <textarea class="form-textarea" id="rsvp-message" placeholder="Tulis ucapan spesial kamu... 🎉"></textarea>
+                </div>
+                <button type="submit" class="btn-submit" id="submit-btn">🎁 Kirim Ucapan</button>
+            </form>
+            <div class="rsvp-success" id="rsvp-success">
+                <div class="rsvp-success-emoji">🎉</div>
+                <div class="rsvp-success-text">Terima kasih!</div>
+                <div class="rsvp-success-sub">Ucapan kamu sudah terkirim 💜</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UCAPAN LIST -->
+    <section id="ucapan">
+        <p class="section-label reveal">Dinding Ucapan</p>
+        <h2 class="section-title reveal">Ucapan dari Semua 💬</h2>
+        <div class="divider reveal"><span class="divider-icon">💜</span></div>
+        <div class="ucapan-list" id="ucapan-list">
+            <p style="color:rgba(155,89,208,0.4);font-style:italic">Memuat ucapan...</p>
+        </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="closing">
+        <div style="position:relative;z-index:1">
+            <span class="closing-cake reveal">🎂</span>
+            <div class="closing-title reveal">Happy 21st!</div>
+            <p class="closing-text reveal">
+                Terima kasih telah menjadi bagian dari hari spesialku.<br>
+                Kehadiran dan do'a kalian adalah hadiah terbaik untukku. 💜<br><br>
+                <em>With love, Anisa 🌸</em>
+            </p>
+        </div>
+    </section>
+
+</div><!-- end #main -->
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+    <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Anisa Putri · Made with 💜</p>
+    <p style="margin-top:0.4rem;font-size:0.65rem;opacity:0.6">
+        Dibuat oleh <a href="https://www.craftoraweb.site" target="_blank" rel="noopener">craftoraweb.site</a>
+    </p>
+</footer>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBbbikkiKR4nHF13nlcZbRL4NaX4VMxqXs",
+        authDomain: "undangan-nikah-a934d.firebaseapp.com",
+        databaseURL: "https://undangan-nikah-a934d-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "undangan-nikah-a934d",
+        storageBucket: "undangan-nikah-a934d.firebasestorage.app",
+        messagingSenderId: "512826118681",
+        appId: "1:512826118681:web:7336f1e5a33fbbe5881088"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+</script>
+
+<!-- YOUTUBE -->
+<script>
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+</script>
+
+<script>
+// ===== YOUTUBE =====
+var ytPlayer, isMusicPlaying = false, musicReady = false;
+function onYouTubeIframeAPIReady() {
+    ytPlayer = new YT.Player('youtube-player', {
+        videoId: 'rHvQakk1zMA',
+        playerVars: { autoplay:0, loop:1, playlist:'rHvQakk1zMA', controls:0, showinfo:0, rel:0, modestbranding:1 },
+        events: { onReady: function(e) { musicReady=true; e.target.setVolume(60); } }
+    });
+}
+function toggleMusic() {
+    if (!musicReady) return;
+    var btn=document.getElementById('music-btn');
+    if (isMusicPlaying) {
+        ytPlayer.pauseVideo(); isMusicPlaying=false; btn.classList.add('paused');
+    } else {
+        ytPlayer.playVideo(); isMusicPlaying=true; btn.classList.remove('paused');
+    }
+}
+function tryPlayMusic() {
+    if (musicReady && !isMusicPlaying) { ytPlayer.playVideo(); isMusicPlaying=true; document.getElementById('music-btn').classList.remove('paused'); }
+}
+
+// ===== LOADING =====
+window.addEventListener('load', function() {
+    setTimeout(function() { document.getElementById('loading').classList.add('hide'); }, 1800);
+});
+
+// ===== STARS =====
+(function() {
+    var c=document.getElementById('stars-bg');
+    for(var i=0;i<60;i++){
+        var s=document.createElement('div'); s.className='star-dot';
+        s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+(1+Math.random()*2)+'px;height:'+(1+Math.random()*2)+'px;animation-delay:'+Math.random()*3+'s;animation-duration:'+(2+Math.random()*3)+'s';
+        c.appendChild(s);
+    }
+})();
+
+// ===== OPEN =====
+function openInvitation() {
+    document.getElementById('cover').classList.add('open');
+    document.getElementById('main').classList.add('show');
+    tryPlayMusic();
+    setTimeout(function() {
+        document.getElementById('cover').style.display='none';
+        initReveal(); startCountdown(); createConfetti(); loadUcapan();
+    }, 1300);
+}
+
+// ===== CONFETTI =====
+var confColors=['#9b59d0','#ff6eb4','#ffd700','#00e5ff','#ff4444','#44ff88','#ff8800'];
+function createConfetti() {
+    var c=document.getElementById('confetti-container');
+    for(var i=0;i<25;i++)(function(idx){
+        setTimeout(function(){
+            var el=document.createElement('div'); el.className='conf';
+            el.style.cssText='left:'+Math.random()*100+'%;background:'+confColors[Math.floor(Math.random()*confColors.length)]+';animation-duration:'+(6+Math.random()*8)+'s;animation-delay:'+Math.random()*4+'s;border-radius:'+(Math.random()>0.5?'50%':'2px')+';width:'+(6+Math.random()*6)+'px;height:'+(6+Math.random()*6)+'px';
+            c.appendChild(el);
+            el.addEventListener('animationend',function(){ el.remove(); spawnOne(); });
+        },idx*300);
+    })(i);
+}
+function spawnOne(){
+    var c=document.getElementById('confetti-container'),el=document.createElement('div');el.className='conf';
+    el.style.cssText='left:'+Math.random()*100+'%;background:'+confColors[Math.floor(Math.random()*confColors.length)]+';animation-duration:'+(6+Math.random()*8)+'s;border-radius:'+(Math.random()>0.5?'50%':'2px')+';width:'+(6+Math.random()*6)+'px;height:'+(6+Math.random()*6)+'px';
+    c.appendChild(el); el.addEventListener('animationend',function(){el.remove();spawnOne();});
+}
+
+// ===== REVEAL =====
+function initReveal() {
+    var els=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+    var obs=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.15});
+    els.forEach(function(el){ obs.observe(el); });
+}
+
+// ===== COUNTDOWN =====
+function startCountdown() {
+    var target=new Date('2026-06-14T16:00:00');
+    function upd(){
+        var diff=target-new Date();
+        if(diff<=0){['days','hours','mins','secs'].forEach(function(id){document.getElementById('cd-'+id).textContent='00';});return;}
+        document.getElementById('cd-days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+        document.getElementById('cd-hours').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+        document.getElementById('cd-mins').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+        document.getElementById('cd-secs').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');
+    }
+    upd(); setInterval(upd,1000);
+}
+
+// ===== RSVP FIREBASE =====
+function submitRSVP(e) {
+    e.preventDefault();
+    var name=document.getElementById('rsvp-name').value.trim();
+    var attend=document.getElementById('rsvp-attend').value;
+    var message=document.getElementById('rsvp-message').value.trim();
+    if(!name||!attend) return;
+    var btn=document.getElementById('submit-btn');
+    btn.textContent='Mengirim...'; btn.disabled=true;
+    db.ref('ucapan_ultah').push({
+        name:name, attend:attend, message:message,
+        time:new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),
+        timestamp:firebase.database.ServerValue.TIMESTAMP
+    }).then(function(){
+        document.getElementById('rsvp-form').style.display='none';
+        document.getElementById('rsvp-success').style.display='block';
+        setTimeout(function(){
+            document.getElementById('rsvp-success').style.display='none';
+            document.getElementById('rsvp-form').style.display='block';
+            document.getElementById('rsvp-form').reset();
+            btn.textContent='🎁 Kirim Ucapan'; btn.disabled=false;
+        },3500);
+    }).catch(function(){
+        alert('Gagal mengirim, coba lagi ya 🙏');
+        btn.textContent='🎁 Kirim Ucapan'; btn.disabled=false;
+    });
+}
+
+function loadUcapan() {
+    var list=document.getElementById('ucapan-list');
+    db.ref('ucapan_ultah').orderByChild('timestamp').on('value',function(snap){
+        var arr=[];
+        snap.forEach(function(c){ arr.unshift(c.val()); });
+        if(!arr.length){ list.innerHTML='<p style="color:rgba(155,89,208,0.4);font-style:italic;font-size:1.1rem">Jadilah yang pertama mengucapkan selamat! 🎉</p>'; return; }
+        list.innerHTML=arr.map(function(d){
+            var sl=d.attend==='hadir'?'hadir':d.attend==='tidak'?'tidak':'ragu';
+            var st=d.attend==='hadir'?'✅ Hadir':d.attend==='tidak'?'❌ Tidak Hadir':'🤔 Belum Pasti';
+            return '<div class="ucapan-item"><div class="ucapan-header"><span class="ucapan-name">'+esc(d.name)+'</span><span class="ucapan-status '+sl+'">'+st+'</span></div>'+(d.message?'<div class="ucapan-message">"'+esc(d.message)+'"</div>':'')+'<div class="ucapan-time">'+( d.time||'')+'</div></div>';
+        }).join('');
+    });
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ===== LIGHTBOX =====
+function openLightbox(el){ document.getElementById('lightbox-img').src=el.querySelector('img').src; document.getElementById('lightbox').classList.add('active'); }
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('active'); }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
